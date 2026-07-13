@@ -2,7 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0d0f14"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <title>Skyjo — Compteur de points</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -17,7 +20,7 @@
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh}
-#app{display:flex;flex-direction:column;align-items:center;padding:24px 16px 64px;min-height:100vh}
+#app{display:flex;flex-direction:column;align-items:center;padding:calc(24px + env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom));min-height:100vh}
 
 /* ── Logo ── */
 .logo{text-align:center;margin-bottom:32px;animation:fadeDown .5s ease both}
@@ -32,12 +35,13 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 .btn-primary{display:block;width:100%;padding:14px;background:var(--accent);color:#0d0f14;border:none;border-radius:12px;font-family:var(--font);font-size:1rem;font-weight:700;cursor:pointer;transition:opacity .15s,transform .1s;margin-top:8px}
 .btn-primary:hover:not(:disabled){opacity:.9;transform:translateY(-1px)}
 .btn-primary:disabled{opacity:.35;cursor:not-allowed}
-.btn-secondary{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;font-family:var(--font);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;font-family:var(--font);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s}
 .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .btn-ghost{background:none;border:none;color:var(--muted);font-family:var(--font);font-size:.85rem;cursor:pointer;padding:6px 0;transition:color .15s}
 .btn-ghost:hover{color:var(--text)}
 .btn-danger{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:rgba(255,107,107,.1);color:var(--accent2);border:1px solid rgba(255,107,107,.25);border-radius:10px;font-family:var(--font);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s}
 .btn-danger:hover{background:rgba(255,107,107,.2)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent4);outline-offset:2px}
 
 /* ── Setup ── */
 .field-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
@@ -45,13 +49,29 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 .count-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:1rem;font-weight:700;cursor:pointer;transition:all .15s}
 .count-btn:hover{border-color:var(--accent);color:var(--accent)}
 .count-btn.active{background:var(--accent);color:#0d0f14;border-color:var(--accent)}
-.names-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.names-grid{display:flex;flex-direction:column;gap:10px}
 .name-input-wrap{display:flex;align-items:center;gap:10px}
 .name-index{width:24px;height:24px;background:var(--surface2);border-radius:6px;font-size:.75rem;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .name-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:var(--font);font-size:.95rem;outline:none;transition:border-color .15s}
 .name-input:focus{border-color:var(--accent)}
 .name-input::placeholder{color:var(--muted)}
 .section-gap{margin-top:28px}
+
+/* ── Chips / switch ── */
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{padding:9px 15px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:var(--accent);color:#0d0f14;border-color:var(--accent)}
+.limit-input{width:92px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-family:var(--mono);font-size:1rem;text-align:center;outline:none;transition:border-color .15s;-moz-appearance:textfield}
+.limit-input::-webkit-outer-spin-button,.limit-input::-webkit-inner-spin-button{-webkit-appearance:none}
+.limit-input:focus{border-color:var(--accent)}
+.switch-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;user-select:none}
+.switch{position:relative;width:44px;height:24px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);flex-shrink:0;transition:background .15s;margin-top:2px}
+.switch::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:all .15s}
+.switch.on{background:var(--accent);border-color:var(--accent)}
+.switch.on::after{left:22px;background:#0d0f14}
+.switch-title{font-size:.9rem;font-weight:700}
+.switch-desc{font-size:.75rem;color:var(--muted);line-height:1.4;margin-top:2px}
 
 /* ── Game header ── */
 .game-wrap{display:flex;flex-direction:column;align-items:center;width:100%;max-width:760px}
@@ -67,6 +87,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 .round-score-input{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-family:var(--mono);font-size:1.1rem;font-weight:500;text-align:center;outline:none;transition:border-color .15s;width:100%;-moz-appearance:textfield}
 .round-score-input::-webkit-outer-spin-button,.round-score-input::-webkit-inner-spin-button{-webkit-appearance:none}
 .round-score-input:focus{border-color:var(--accent)}
+.finisher-block{margin:2px 0 20px}
+.finisher-label{font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:10px;line-height:1.4}
 
 /* ── Score table ── */
 .score-table-card{padding:0;overflow:hidden}
@@ -84,16 +106,19 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 .total-winner{color:var(--accent)}
 .total-loser{color:var(--accent2)}
 .tr-round:hover td{background:rgba(255,255,255,.025)}
-.td-score-wrap{position:relative;display:inline-flex;align-items:center;gap:6px}
+.td-score-wrap{position:relative;display:inline-flex;align-items:center;gap:5px}
 .edit-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;opacity:0;transition:opacity .15s;padding:2px 4px;border-radius:4px}
 .tr-round:hover .edit-btn{opacity:1}
 .edit-btn:hover{color:var(--accent);background:rgba(93,255,182,.1)}
+@media(hover:none){.edit-btn{opacity:.6}}
+.fin-dot{color:var(--accent4);font-size:.55rem}
+.x2-badge{font-size:.6rem;font-weight:700;color:var(--accent2);background:rgba(255,107,107,.12);border-radius:6px;padding:1px 5px;font-family:var(--font)}
 
 /* ── Edit modal ── */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;backdrop-filter:blur(4px)}
 .modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;width:100%;max-width:440px;animation:fadeUp .25s ease both}
 .modal-title{font-size:1rem;font-weight:700;margin-bottom:20px;color:var(--accent)}
-.modal-grid{display:grid;gap:12px;margin-bottom:20px}
+.modal-grid{display:grid;gap:14px;margin-bottom:20px}
 .modal-field{display:flex;flex-direction:column;gap:6px}
 .modal-field label{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 .modal-input{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:var(--mono);font-size:1rem;text-align:center;outline:none;transition:border-color .15s;width:100%;-moz-appearance:textfield}
@@ -103,12 +128,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 .modal-actions .btn-primary{margin-top:0}
 
 /* ── Chart ── */
-.chart-card{}
 .chart-header{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent4);margin-bottom:16px}
-.chart-wrap{position:relative;height:220px}
+.chart-wrap{position:relative;height:240px}
 
-/* ── History ── */
-.history-card{}
+/* ── History / stats ── */
 .history-title{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent3);margin-bottom:16px}
 .history-list{display:flex;flex-direction:column;gap:10px}
 .history-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
@@ -118,6 +141,13 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 .history-empty{color:var(--muted);font-size:.9rem;text-align:center;padding:8px}
 .btn-clear-history{font-size:.72rem;color:var(--accent2);background:none;border:none;cursor:pointer;font-family:var(--font);margin-left:8px;opacity:.7}
 .btn-clear-history:hover{opacity:1}
+.stats-summary{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+.stats-list{display:flex;flex-direction:column;gap:10px}
+.stat-row{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+.stat-rank{width:28px;text-align:center;font-size:1.1rem;flex-shrink:0}
+.stat-name{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.stat-detail{font-family:var(--mono);font-size:.75rem;color:var(--muted);text-align:right;line-height:1.5}
+.stat-wins{color:var(--accent3);font-weight:500}
 
 /* ── End screen ── */
 .end-title{font-size:1.6rem;font-weight:800;margin-bottom:24px;color:var(--accent3);text-align:center}
@@ -132,21 +162,28 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 
 /* ── Elim notice ── */
 .elim-notice{text-align:center;color:var(--text);line-height:1.6}
+.notice-actions{margin-top:16px}
+
+/* ── Confetti ── */
+.confetti{position:fixed;top:-14px;z-index:50;border-radius:2px;pointer-events:none;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
 
 /* ── Tabs ── */
 .tabs{display:flex;gap:4px;background:var(--surface2);border-radius:12px;padding:4px;margin-bottom:20px;width:100%;max-width:680px}
-.tab-btn{flex:1;padding:8px;border:none;background:none;color:var(--muted);font-family:var(--font);font-size:.82rem;font-weight:600;cursor:pointer;border-radius:9px;transition:all .15s}
+.tab-btn{flex:1;padding:8px 4px;border:none;background:none;color:var(--muted);font-family:var(--font);font-size:.8rem;font-weight:600;cursor:pointer;border-radius:9px;transition:all .15s;white-space:nowrap}
 .tab-btn.active{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 
 /* ── Animations ── */
 @keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ── Responsive ── */
 @media(max-width:480px){
   .logo-sky,.logo-jo{font-size:2.4rem}
   .card{padding:20px}
   .modal{padding:20px}
+  .tab-btn{font-size:.72rem}
 }
 </style>
 </head>
@@ -154,66 +191,91 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 <div id="app"></div>
 
 <script>
-// ─── State ────────────────────────────────────────────────────────────────────
-const LIMIT = 100;
+'use strict';
+// ─── Constantes ───────────────────────────────────────────────────────────────
 const COLORS = ['#5dffb6','#ff6b6b','#ffd166','#7eb8ff','#c77dff','#ff9f43','#00d2d3','#ff6348'];
+const STORE_KEY = 'skyjo_state';
 
 let state = {
-  phase: 'setup',      // setup | game | end
+  phase: 'setup',        // setup | game | end
   players: [],
-  rounds: [],          // array of arrays
-  history: [],         // past games
-  activeTab: 'table',  // table | chart | history
-  editModal: null,     // {roundIdx, playerIdx, value}
+  rounds: [],            // [{s:[Number], f:Number|null}]  s = scores bruts, f = index du finisseur
+  limit: 100,
+  ruleX2: true,          // règle officielle : le finisseur double s'il n'est pas strictement le plus bas
+  history: [],
+  activeTab: 'table',    // table | chart | stats | history
+  editModal: null,       // {roundIdx, playerIdx}
   chart: null,
 };
 
-// ─── Persistence ──────────────────────────────────────────────────────────────
+// ─── Persistance ──────────────────────────────────────────────────────────────
 function save() {
   try {
-    localStorage.setItem('skyjo_state', JSON.stringify({
+    localStorage.setItem(STORE_KEY, JSON.stringify({
       phase: state.phase,
       players: state.players,
       rounds: state.rounds,
+      limit: state.limit,
+      ruleX2: state.ruleX2,
       history: state.history,
     }));
-  } catch(e) {}
+  } catch (e) {}
 }
 
 function load() {
   try {
-    const raw = localStorage.getItem('skyjo_state');
+    const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return;
-    const saved = JSON.parse(raw);
-    state.phase = saved.phase || 'setup';
-    state.players = saved.players || [];
-    state.rounds = saved.rounds || [];
-    state.history = saved.history || [];
-  } catch(e) {}
+    const sv = JSON.parse(raw);
+    state.phase = sv.phase || 'setup';
+    state.players = sv.players || [];
+    // Migration ancien format : une manche était un simple tableau de scores
+    state.rounds = (sv.rounds || []).map(r =>
+      Array.isArray(r) ? { s: r.map(Number), f: null }
+                       : { s: (r.s || []).map(Number), f: (typeof r.f === 'number' ? r.f : null) }
+    );
+    state.limit = Number(sv.limit) > 0 ? Number(sv.limit) : 100;
+    state.ruleX2 = sv.ruleX2 !== false;
+    state.history = sv.history || [];
+    if (state.phase !== 'setup' && state.players.length < 2) state.phase = 'setup';
+  } catch (e) {}
 }
 
-// ─── Computed ─────────────────────────────────────────────────────────────────
-function calcTotals(players, rounds) {
-  return players.map((_, pi) =>
-    rounds.reduce((sum, r) => sum + (Number(r[pi]) || 0), 0)
-  );
+// ─── Calculs ──────────────────────────────────────────────────────────────────
+// Applique la règle du ×2 : si le finisseur n'a pas STRICTEMENT le score le plus
+// bas de la manche et que son score est positif, son score est doublé.
+function appliedRound(r) {
+  const s = r.s.map(Number);
+  if (!state.ruleX2 || r.f == null || r.f < 0 || r.f >= s.length) return { vals: s, doubled: -1 };
+  const fs = s[r.f];
+  const strictlyLowest = s.every((v, i) => i === r.f || v > fs);
+  if (fs > 0 && !strictlyLowest) {
+    const out = [...s];
+    out[r.f] = fs * 2;
+    return { vals: out, doubled: r.f };
+  }
+  return { vals: s, doubled: -1 };
+}
+
+function calcTotals() {
+  const t = state.players.map(() => 0);
+  state.rounds.forEach(r => appliedRound(r).vals.forEach((v, i) => { t[i] += Number(v) || 0; }));
+  return t;
 }
 
 function getLoserIdx(totals) {
   const max = Math.max(...totals);
-  if (max < LIMIT) return -1;
-  return totals.indexOf(max);
+  return max >= state.limit ? totals.indexOf(max) : -1;
 }
 
 function getWinnerIdx(totals) {
-  const min = Math.min(...totals);
-  return totals.indexOf(min);
+  return totals.indexOf(Math.min(...totals));
 }
 
-// ─── Render helpers ───────────────────────────────────────────────────────────
-function el(tag, attrs={}, ...children) {
+// ─── Helper DOM ───────────────────────────────────────────────────────────────
+function el(tag, attrs = {}, ...children) {
   const e = document.createElement(tag);
-  for (const [k,v] of Object.entries(attrs)) {
+  for (const [k, v] of Object.entries(attrs)) {
     if (k === 'class') e.className = v;
     else if (k.startsWith('on')) e.addEventListener(k.slice(2).toLowerCase(), v);
     else e.setAttribute(k, v);
@@ -225,31 +287,35 @@ function el(tag, attrs={}, ...children) {
   return e;
 }
 
-// ─── Setup screen ─────────────────────────────────────────────────────────────
+// ─── Écran de configuration ───────────────────────────────────────────────────
 function renderSetup() {
-  const wrap = el('div', {class:'setup-wrap'});
-  const logo = el('div', {class:'logo'});
-  logo.innerHTML = `<span class="logo-sky">SKY</span><span class="logo-jo">JO</span><div class="logo-sub">compteur de points</div>`;
+  const wrap = el('div', {});
+  const logo = el('div', { class: 'logo' });
+  logo.innerHTML = '<span class="logo-sky">SKY</span><span class="logo-jo">JO</span><div class="logo-sub">compteur de points</div>';
   wrap.appendChild(logo);
 
-  let count = 3;
-  let names = Array(count).fill('');
+  // Pré-remplissage avec la dernière partie
+  let count = (state.players.length >= 2 && state.players.length <= 8) ? state.players.length : 3;
+  let names = Array(count).fill('').map((_, i) => state.players[i] || '');
+  let limit = state.limit || 100;
+  let ruleX2 = state.ruleX2 !== false;
 
-  const card = el('div', {class:'card setup-card'});
+  const card = el('div', { class: 'card' });
 
-  // player count
-  const countLabel = el('label', {class:'field-label'}, 'Nombre de joueurs');
-  const countRow = el('div', {class:'count-row'});
-  card.append(countLabel, countRow);
+  // Nombre de joueurs
+  card.appendChild(el('label', { class: 'field-label' }, 'Nombre de joueurs'));
+  const countRow = el('div', { class: 'count-row' });
+  card.appendChild(countRow);
 
-  const namesLabel = el('label', {class:'field-label section-gap'}, 'Noms des joueurs');
-  const namesGrid = el('div', {class:'names-grid'});
-  card.append(namesLabel, namesGrid);
+  // Noms
+  card.appendChild(el('label', { class: 'field-label section-gap' }, 'Noms des joueurs'));
+  const namesGrid = el('div', { class: 'names-grid' });
+  card.appendChild(namesGrid);
 
   function renderCountBtns() {
     countRow.innerHTML = '';
-    [2,3,4,5,6,7,8].forEach(n => {
-      const btn = el('button', {class:`count-btn${n===count?' active':''}`}, String(n));
+    [2, 3, 4, 5, 6, 7, 8].forEach(n => {
+      const btn = el('button', { class: 'count-btn' + (n === count ? ' active' : '') }, String(n));
       btn.addEventListener('click', () => {
         count = n;
         names = Array(n).fill('').map((_, i) => names[i] || '');
@@ -263,61 +329,94 @@ function renderSetup() {
   function renderNamesGrid() {
     namesGrid.innerHTML = '';
     for (let i = 0; i < count; i++) {
-      const wrap2 = el('div', {class:'name-input-wrap'});
-      const idx = el('div', {class:'name-index'}, String(i+1));
-      const inp = el('input', {class:'name-input', placeholder:`Joueur ${i+1}`, maxlength:'16', type:'text'});
+      const row = el('div', { class: 'name-input-wrap' });
+      const idx = el('div', { class: 'name-index' }, String(i + 1));
+      const inp = el('input', { class: 'name-input', placeholder: 'Joueur ' + (i + 1), maxlength: '16', type: 'text' });
       inp.value = names[i] || '';
       inp.addEventListener('input', e => { names[i] = e.target.value; });
-      inp.addEventListener('keydown', e => { if(e.key==='Enter') startGame(); });
-      wrap2.append(idx, inp);
-      namesGrid.appendChild(wrap2);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') startGame(); });
+      row.append(idx, inp);
+      namesGrid.appendChild(row);
     }
   }
 
+  // Limite d'élimination
+  card.appendChild(el('label', { class: 'field-label section-gap' }, 'Fin de partie à'));
+  const limitRow = el('div', { class: 'chip-row' });
+  const presets = [50, 100, 150, 200];
+  const presetBtns = [];
+  const limitInput = el('input', { class: 'limit-input', type: 'number', min: '10', step: '10', inputmode: 'numeric' });
+  limitInput.value = String(limit);
+  function syncLimitChips() {
+    presetBtns.forEach((b, i) => b.classList.toggle('active', presets[i] === limit));
+  }
+  presets.forEach(v => {
+    const b = el('button', { class: 'chip' }, v + ' pts');
+    b.addEventListener('click', () => { limit = v; limitInput.value = String(v); syncLimitChips(); });
+    limitRow.appendChild(b);
+    presetBtns.push(b);
+  });
+  limitInput.addEventListener('input', () => {
+    const v = Number(limitInput.value);
+    if (!isNaN(v) && v > 0) { limit = v; syncLimitChips(); }
+  });
+  limitRow.appendChild(limitInput);
+  syncLimitChips();
+  card.appendChild(limitRow);
+
+  // Règle du ×2
+  const swWrap = el('div', { class: 'section-gap' });
+  const swRow = el('div', { class: 'switch-row' });
+  const sw = el('div', { class: 'switch' + (ruleX2 ? ' on' : '') });
+  const swText = el('div', {});
+  swText.append(
+    el('div', { class: 'switch-title' }, 'Règle du ×2 (officielle)'),
+    el('div', { class: 'switch-desc' }, "Le joueur qui termine la manche double son score s'il n'a pas strictement le plus petit total de la manche.")
+  );
+  swRow.append(sw, swText);
+  swRow.addEventListener('click', () => { ruleX2 = !ruleX2; sw.classList.toggle('on', ruleX2); });
+  swWrap.appendChild(swRow);
+  card.appendChild(swWrap);
+
   function startGame() {
-    state.players = names.map((n,i) => (n.trim() || `Joueur ${i+1}`));
+    state.players = names.map((n, i) => (n.trim() || 'Joueur ' + (i + 1)));
     state.rounds = [];
+    state.limit = limit;
+    state.ruleX2 = ruleX2;
     state.phase = 'game';
     state.activeTab = 'table';
     save();
     render();
   }
 
-  const startBtn = el('button', {class:'btn-primary', onClick: startGame}, 'Lancer la partie →');
-  card.appendChild(startBtn);
+  card.appendChild(el('button', { class: 'btn-primary section-gap', onClick: startGame }, 'Lancer la partie →'));
 
   renderCountBtns();
   renderNamesGrid();
-
   wrap.appendChild(card);
 
-  // History preview if exists
-  if (state.history.length > 0) {
-    wrap.appendChild(renderHistoryCard(true));
-  }
-
+  if (state.history.length > 0) wrap.appendChild(renderHistoryCard(true));
   return wrap;
 }
 
-// ─── Round input ──────────────────────────────────────────────────────────────
+// ─── Saisie d'une manche ──────────────────────────────────────────────────────
 function renderRoundInput(players, roundNum, onAdd) {
-  const card = el('div', {class:'card'});
-  const header = el('div', {class:'round-input-header'}, `Manche ${roundNum}`);
-  card.appendChild(header);
+  const card = el('div', { class: 'card' });
+  card.appendChild(el('div', { class: 'round-input-header' }, 'Manche ' + roundNum));
 
   const cols = Math.min(players.length, 4);
-  const grid = el('div', {class:'round-inputs-grid'});
-  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  const grid = el('div', { class: 'round-inputs-grid' });
+  grid.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
   card.appendChild(grid);
 
   const inputs = [];
   players.forEach((p, i) => {
-    const field = el('div', {class:'round-field'});
-    const lbl = el('label', {class:'round-field-label'}, p);
-    const inp = el('input', {class:'round-score-input', type:'number', placeholder:'pts'});
+    const field = el('div', { class: 'round-field' });
+    const lbl = el('label', { class: 'round-field-label' }, p);
+    const inp = el('input', { class: 'round-score-input', type: 'number', placeholder: 'pts' });
     inp.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
-        const next = inputs[i+1];
+        const next = inputs[i + 1];
         if (next) next.focus();
         else trySubmit();
       }
@@ -327,71 +426,86 @@ function renderRoundInput(players, roundNum, onAdd) {
     inputs.push(inp);
   });
 
-  function trySubmit() {
-    const vals = inputs.map(i => i.value);
-    if (vals.some(v => v==='' || isNaN(Number(v)))) return;
-    onAdd(vals.map(Number));
-    inputs.forEach(i => { i.value=''; });
-    inputs[0].focus();
+  // Qui a terminé la manche ? (uniquement si la règle du ×2 est active)
+  let finisher = null;
+  const chipBtns = [];
+  if (state.ruleX2) {
+    const block = el('div', { class: 'finisher-block' });
+    block.appendChild(el('div', { class: 'finisher-label' }, "🎯 Qui a terminé la manche ? Son score sera doublé s'il n'est pas strictement le plus bas."));
+    const rowc = el('div', { class: 'chip-row' });
+    players.forEach((p, i) => {
+      const c = el('button', { class: 'chip' }, p);
+      c.addEventListener('click', () => {
+        finisher = (finisher === i ? null : i);
+        chipBtns.forEach((b, bi) => b.classList.toggle('active', bi === finisher));
+      });
+      rowc.appendChild(c);
+      chipBtns.push(c);
+    });
+    block.appendChild(rowc);
+    card.appendChild(block);
   }
 
-  const btn = el('button', {class:'btn-primary', onClick: trySubmit}, 'Valider la manche ✓');
-  // Disable if empty - update dynamically
+  function trySubmit() {
+    const vals = inputs.map(i => i.value);
+    if (vals.some(v => v === '' || isNaN(Number(v)))) return;
+    onAdd({ s: vals.map(Number), f: finisher });
+  }
+
+  const btn = el('button', { class: 'btn-primary', onClick: trySubmit }, 'Valider la manche ✓');
+  btn.disabled = true;
   inputs.forEach(inp => {
     inp.addEventListener('input', () => {
-      const all = inputs.every(i => i.value !== '' && !isNaN(Number(i.value)));
-      btn.disabled = !all;
+      btn.disabled = !inputs.every(i => i.value !== '' && !isNaN(Number(i.value)));
     });
   });
-  btn.disabled = true;
   card.appendChild(btn);
-
   return card;
 }
 
-// ─── Score table ──────────────────────────────────────────────────────────────
+// ─── Tableau des scores ───────────────────────────────────────────────────────
 function renderScoreTable(players, rounds, totals, winnerIdx, loserIdx) {
-  const card = el('div', {class:'card score-table-card'});
-  const wrap = el('div', {class:'table-wrap'});
-  const table = el('table', {class:'score-table'});
+  const card = el('div', { class: 'card score-table-card' });
+  const wrap = el('div', { class: 'table-wrap' });
+  const table = el('table', { class: 'score-table' });
 
-  // Head
   const thead = el('thead');
   const headRow = el('tr');
-  headRow.appendChild(el('th', {class:'th-round'}, '#'));
+  headRow.appendChild(el('th', { class: 'th-round' }, '#'));
   players.forEach((p, i) => {
-    const cls = `th-player${winnerIdx===i?' col-winner':''}${loserIdx===i?' col-loser':''}`;
-    const th = el('th', {class:cls});
-    th.textContent = `${winnerIdx===i?'🏆 ':''}${p}${loserIdx===i?' 💀':''}`;
+    const cls = 'th-player' + (winnerIdx === i ? ' col-winner' : '') + (loserIdx === i ? ' col-loser' : '');
+    const th = el('th', { class: cls });
+    th.textContent = (winnerIdx === i ? '🏆 ' : '') + p + (loserIdx === i ? ' 💀' : '');
     headRow.appendChild(th);
   });
   thead.appendChild(headRow);
   table.appendChild(thead);
 
-  // Body
   const tbody = el('tbody');
   rounds.forEach((r, ri) => {
-    const tr = el('tr', {class:'tr-round'});
-    tr.appendChild(el('td', {class:'td-round'}, String(ri+1)));
-    r.forEach((s, pi) => {
-      const td = el('td', {class:`td-score${s>20?' score-high':s<0?' score-neg':''}`});
-      const wrap2 = el('span', {class:'td-score-wrap'});
-      wrap2.textContent = (s > 0 ? '+' : '') + s;
-      const editBtn = el('button', {class:'edit-btn', title:'Modifier'}, '✏️');
-      editBtn.addEventListener('click', () => openEditModal(ri, pi, s));
-      wrap2.appendChild(editBtn);
-      td.appendChild(wrap2);
+    const ap = appliedRound(r);
+    const tr = el('tr', { class: 'tr-round' });
+    tr.appendChild(el('td', { class: 'td-round' }, String(ri + 1)));
+    ap.vals.forEach((s, pi) => {
+      const td = el('td', { class: 'td-score' + (s > 20 ? ' score-high' : s < 0 ? ' score-neg' : '') });
+      const cell = el('span', { class: 'td-score-wrap' });
+      if (r.f === pi) cell.appendChild(el('span', { class: 'fin-dot', title: 'A terminé la manche' }, '◆'));
+      cell.appendChild(document.createTextNode((s > 0 ? '+' : '') + s));
+      if (ap.doubled === pi) cell.appendChild(el('span', { class: 'x2-badge', title: 'Score doublé : ' + r.s[pi] + ' → ' + s }, '×2'));
+      const editBtn = el('button', { class: 'edit-btn', title: 'Modifier' }, '✏️');
+      editBtn.addEventListener('click', () => { state.editModal = { roundIdx: ri, playerIdx: pi }; render(); });
+      cell.appendChild(editBtn);
+      td.appendChild(cell);
       tr.appendChild(td);
     });
     tbody.appendChild(tr);
   });
 
-  // Total row
-  const totalRow = el('tr', {class:'tr-total'});
-  totalRow.appendChild(el('td', {class:'td-round total-label'}, 'Total'));
+  const totalRow = el('tr', { class: 'tr-total' });
+  totalRow.appendChild(el('td', { class: 'td-round total-label' }, 'Total'));
   totals.forEach((t, i) => {
-    const cls = `td-total${winnerIdx===i?' total-winner':''}${loserIdx===i?' total-loser':''}`;
-    totalRow.appendChild(el('td', {class:cls}, String(t)));
+    const cls = 'td-total' + (winnerIdx === i ? ' total-winner' : '') + (loserIdx === i ? ' total-loser' : '');
+    totalRow.appendChild(el('td', { class: cls }, String(t)));
   });
   tbody.appendChild(totalRow);
   table.appendChild(tbody);
@@ -401,38 +515,39 @@ function renderScoreTable(players, rounds, totals, winnerIdx, loserIdx) {
   return card;
 }
 
-// ─── Chart ────────────────────────────────────────────────────────────────────
-function renderChart(players, rounds, totals) {
-  const card = el('div', {class:'card chart-card'});
-  const header = el('div', {class:'chart-header'}, '📈 Évolution des scores');
-  card.appendChild(header);
-  const wrap = el('div', {class:'chart-wrap'});
+// ─── Graphique ────────────────────────────────────────────────────────────────
+function renderChart(players, rounds) {
+  const card = el('div', { class: 'card' });
+  card.appendChild(el('div', { class: 'chart-header' }, '📈 Évolution des scores'));
+  const wrap = el('div', { class: 'chart-wrap' });
   const canvas = el('canvas');
   wrap.appendChild(canvas);
   card.appendChild(wrap);
 
-  // Build cumulative data
-  const labels = rounds.map((_, i) => `M${i+1}`);
+  const appliedAll = rounds.map(r => appliedRound(r).vals);
+  const labels = rounds.map((_, i) => 'M' + (i + 1));
   const datasets = players.map((p, pi) => {
     let cum = 0;
-    const data = rounds.map(r => { cum += Number(r[pi])||0; return cum; });
+    const data = appliedAll.map(v => { cum += Number(v[pi]) || 0; return cum; });
     return {
-      label: p,
-      data,
+      label: p, data,
       borderColor: COLORS[pi % COLORS.length],
       backgroundColor: COLORS[pi % COLORS.length] + '22',
-      borderWidth: 2,
-      pointRadius: 4,
-      pointHoverRadius: 6,
-      tension: 0.3,
-      fill: false,
+      borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, tension: 0.3, fill: false,
     };
   });
+  // Ligne de la limite d'élimination
+  datasets.push({
+    label: 'Limite (' + state.limit + ')',
+    data: labels.map(() => state.limit),
+    borderColor: 'rgba(255,107,107,.5)', borderDash: [6, 6],
+    pointRadius: 0, pointHoverRadius: 0, borderWidth: 1.5, fill: false,
+  });
 
-  // Destroy previous chart if any
   if (state.chart) { state.chart.destroy(); state.chart = null; }
 
-  setTimeout(() => {
+  requestAnimationFrame(() => {
+    if (!canvas.isConnected) return;
     state.chart = new Chart(canvas, {
       type: 'line',
       data: { labels, datasets },
@@ -450,37 +565,86 @@ function renderChart(players, rounds, totals) {
         animation: { duration: 400 },
       }
     });
-  }, 50);
-
+  });
   return card;
 }
 
-// ─── History ──────────────────────────────────────────────────────────────────
-function renderHistoryCard(compact=false) {
-  const card = el('div', {class:'card history-card'});
-  const titleRow = el('div', {style:'display:flex;align-items:center;justify-content:space-between;margin-bottom:16px'});
-  const title = el('div', {class:'history-title'}, '📚 Historique des parties');
-  titleRow.appendChild(title);
+// ─── Statistiques ─────────────────────────────────────────────────────────────
+function renderStatsCard() {
+  const card = el('div', { class: 'card' });
+  card.appendChild(el('div', { class: 'history-title' }, '🏅 Statistiques'));
+
+  const games = state.history.length;
+  if (games === 0) {
+    card.appendChild(el('div', { class: 'history-empty' }, 'Aucune partie terminée'));
+    return card;
+  }
+
+  const agg = {};
+  state.history.forEach(g => {
+    if (Array.isArray(g.results)) {
+      g.results.forEach(r => {
+        const a = agg[r.p] = agg[r.p] || { wins: 0, games: 0, sum: 0, best: Infinity };
+        a.games++; a.sum += r.t;
+        if (r.t < a.best) a.best = r.t;
+      });
+    }
+    const w = agg[g.winner] = agg[g.winner] || { wins: 0, games: 0, sum: 0, best: Infinity };
+    w.wins++;
+  });
+
+  card.appendChild(el('div', { class: 'stats-summary' }, games + ' partie' + (games > 1 ? 's' : '') + ' enregistrée' + (games > 1 ? 's' : '')));
+
+  const rows = Object.entries(agg).map(([p, a]) => ({ p, ...a }))
+    .sort((x, y) => y.wins - x.wins || (x.games ? x.sum / x.games : 1e9) - (y.games ? y.sum / y.games : 1e9));
+
+  const medals = ['🥇', '🥈', '🥉'];
+  const list = el('div', { class: 'stats-list' });
+  rows.forEach((r, i) => {
+    const row = el('div', { class: 'stat-row' });
+    row.appendChild(el('span', { class: 'stat-rank' }, medals[i] || (i + 1) + '.'));
+    row.appendChild(el('span', { class: 'stat-name' }, r.p));
+    const right = el('div', { class: 'stat-detail' });
+    right.appendChild(el('div', { class: 'stat-wins' }, r.wins + ' victoire' + (r.wins > 1 ? 's' : '')));
+    if (r.games > 0) {
+      right.appendChild(el('div', {}, r.games + ' parties · moy ' + Math.round(r.sum / r.games) + ' · min ' + r.best));
+    }
+    row.appendChild(right);
+    list.appendChild(row);
+  });
+  card.appendChild(list);
+  return card;
+}
+
+// ─── Historique ───────────────────────────────────────────────────────────────
+function renderHistoryCard(compact = false) {
+  const card = el('div', { class: 'card' });
+  const titleRow = el('div', { style: 'display:flex;align-items:center;justify-content:space-between;margin-bottom:16px' });
+  titleRow.appendChild(el('div', { class: 'history-title', style: 'margin-bottom:0' }, '📚 Historique des parties'));
   if (state.history.length > 0 && !compact) {
-    const clearBtn = el('button', {class:'btn-clear-history'}, 'Tout effacer');
-    clearBtn.addEventListener('click', () => { state.history = []; save(); render(); });
+    const clearBtn = el('button', { class: 'btn-clear-history' }, 'Tout effacer');
+    clearBtn.addEventListener('click', () => {
+      if (confirm("Effacer tout l'historique ? Les statistiques seront perdues.")) {
+        state.history = []; save(); render();
+      }
+    });
     titleRow.appendChild(clearBtn);
   }
   card.appendChild(titleRow);
 
-  const list = el('div', {class:'history-list'});
+  const list = el('div', { class: 'history-list' });
   if (state.history.length === 0) {
-    list.appendChild(el('div', {class:'history-empty'}, 'Aucune partie terminée'));
+    list.appendChild(el('div', { class: 'history-empty' }, 'Aucune partie terminée'));
   } else {
     const items = compact ? state.history.slice(-3).reverse() : [...state.history].reverse();
     items.forEach(game => {
-      const item = el('div', {class:'history-item'});
-      const left = el('div');
-      const winner = el('div', {class:'history-winner'}, `🏆 ${game.winner}`);
-      const meta = el('div', {class:'history-meta'}, `${game.date} · ${game.rounds} manches · ${game.playerCount} joueurs`);
-      left.append(winner, meta);
-      const scores = el('div', {class:'history-scores'}, game.scores);
-      item.append(left, scores);
+      const item = el('div', { class: 'history-item' });
+      const left = el('div', {});
+      left.append(
+        el('div', { class: 'history-winner' }, '🏆 ' + game.winner),
+        el('div', { class: 'history-meta' }, game.date + ' · ' + game.rounds + ' manches · ' + game.playerCount + ' joueurs' + (game.limit ? ' · limite ' + game.limit : ''))
+      );
+      item.append(left, el('div', { class: 'history-scores' }, game.scores));
       list.appendChild(item);
     });
   }
@@ -488,49 +652,54 @@ function renderHistoryCard(compact=false) {
   return card;
 }
 
-// ─── Edit modal ───────────────────────────────────────────────────────────────
-function openEditModal(roundIdx, playerIdx, currentVal) {
-  state.editModal = { roundIdx, playerIdx, value: currentVal };
-  render();
-}
-
+// ─── Modale d'édition ─────────────────────────────────────────────────────────
 function renderEditModal() {
   if (!state.editModal) return null;
-  const { roundIdx, playerIdx, value } = state.editModal;
+  const { roundIdx, playerIdx } = state.editModal;
+  const round = state.rounds[roundIdx];
+  if (!round) { state.editModal = null; return null; }
   const playerName = state.players[playerIdx];
 
-  const overlay = el('div', {class:'modal-overlay'});
-  overlay.addEventListener('click', e => { if(e.target===overlay){ state.editModal=null; render(); } });
+  const overlay = el('div', { class: 'modal-overlay' });
+  overlay.addEventListener('click', e => { if (e.target === overlay) { state.editModal = null; render(); } });
 
-  const modal = el('div', {class:'modal'});
-  const title = el('div', {class:'modal-title'}, `✏️ Modifier — ${playerName}, manche ${roundIdx+1}`);
-  modal.appendChild(title);
+  const modal = el('div', { class: 'modal' });
+  modal.appendChild(el('div', { class: 'modal-title' }, '✏️ ' + playerName + ' — manche ' + (roundIdx + 1)));
 
-  const grid = el('div', {class:'modal-grid', style:'grid-template-columns:1fr'});
-  const field = el('div', {class:'modal-field'});
-  const lbl = el('label', {}, 'Nouveau score');
-  const inp = el('input', {class:'modal-input', type:'number'});
-  inp.value = String(value);
+  const grid = el('div', { class: 'modal-grid' });
+  const field = el('div', { class: 'modal-field' });
+  const inp = el('input', { class: 'modal-input', type: 'number' });
+  inp.value = String(round.s[playerIdx]);
   setTimeout(() => { inp.focus(); inp.select(); }, 50);
-  inp.addEventListener('keydown', e => { if(e.key==='Enter') save_edit(); });
-  field.append(lbl, inp);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') saveEdit(); });
+  field.append(el('label', {}, 'Score (avant ×2 éventuel)'), inp);
   grid.appendChild(field);
+
+  // Correction du finisseur de la manche
+  let isFin = round.f === playerIdx;
+  if (state.ruleX2) {
+    const finChip = el('button', { class: 'chip' + (isFin ? ' active' : '') }, '🎯 A terminé la manche');
+    finChip.addEventListener('click', () => { isFin = !isFin; finChip.classList.toggle('active', isFin); });
+    grid.appendChild(el('div', {}, finChip));
+  }
   modal.appendChild(grid);
 
-  function save_edit() {
+  function saveEdit() {
     const v = Number(inp.value);
     if (inp.value === '' || isNaN(v)) return;
-    state.rounds[roundIdx][playerIdx] = v;
+    round.s[playerIdx] = v;
+    if (isFin) round.f = playerIdx;
+    else if (round.f === playerIdx) round.f = null;
     state.editModal = null;
     save();
     render();
   }
 
-  const actions = el('div', {class:'modal-actions'});
-  const cancelBtn = el('button', {class:'btn-secondary', style:'flex:1'}, 'Annuler');
-  cancelBtn.addEventListener('click', () => { state.editModal=null; render(); });
-  const saveBtn = el('button', {class:'btn-primary', style:'flex:2;margin-top:0'}, 'Enregistrer');
-  saveBtn.addEventListener('click', save_edit);
+  const actions = el('div', { class: 'modal-actions' });
+  const cancelBtn = el('button', { class: 'btn-secondary', style: 'flex:1' }, 'Annuler');
+  cancelBtn.addEventListener('click', () => { state.editModal = null; render(); });
+  const saveBtn = el('button', { class: 'btn-primary', style: 'flex:2;margin-top:0' }, 'Enregistrer');
+  saveBtn.addEventListener('click', saveEdit);
   actions.append(cancelBtn, saveBtn);
   modal.appendChild(actions);
 
@@ -538,35 +707,73 @@ function renderEditModal() {
   return overlay;
 }
 
-// ─── End screen ───────────────────────────────────────────────────────────────
-function renderEndScreen(players, totals) {
-  const card = el('div', {class:'card'});
-  const title = el('div', {class:'end-title'}, '🎉 Partie terminée !');
-  card.appendChild(title);
+// ─── Fin de partie ────────────────────────────────────────────────────────────
+function pushHistory(players, totals) {
+  const sorted = players.map((p, i) => ({ p, t: totals[i] })).sort((a, b) => a.t - b.t);
+  state.history.push({
+    date: new Date().toLocaleDateString('fr-FR'),
+    rounds: state.rounds.length,
+    playerCount: players.length,
+    winner: sorted[0].p,
+    scores: sorted.map(s => s.p + ': ' + s.t).join(' · '),
+    results: sorted,
+    limit: state.limit,
+  });
+}
 
-  const sorted = players.map((p,i) => ({p, t:totals[i]})).sort((a,b)=>a.t-b.t);
-  const medals = ['🥇','🥈','🥉'];
-  const podium = el('div', {class:'podium'});
+function renderEndScreen(players, totals) {
+  const card = el('div', { class: 'card' });
+  card.appendChild(el('div', { class: 'end-title' }, '🎉 Partie terminée !'));
+
+  const sorted = players.map((p, i) => ({ p, t: totals[i] })).sort((a, b) => a.t - b.t);
+  const medals = ['🥇', '🥈', '🥉'];
+  const podium = el('div', { class: 'podium' });
   sorted.forEach((s, rank) => {
-    const row = el('div', {class:`podium-row rank-${rank+1}`});
-    const medal = el('span', {class:'podium-medal'}, medals[rank] || `${rank+1}.`);
-    const name = el('span', {class:'podium-name'}, s.p);
-    const score = el('span', {class:'podium-score'}, `${s.t} pts`);
-    row.append(medal, name, score);
+    const row = el('div', { class: 'podium-row rank-' + (rank + 1) });
+    row.append(
+      el('span', { class: 'podium-medal' }, medals[rank] || (rank + 1) + '.'),
+      el('span', { class: 'podium-name' }, s.p),
+      el('span', { class: 'podium-score' }, s.t + ' pts')
+    );
     podium.appendChild(row);
   });
   card.appendChild(podium);
 
-  const restartBtn = el('button', {class:'btn-primary'}, 'Nouvelle partie');
-  restartBtn.addEventListener('click', () => { state.phase='setup'; state.editModal=null; save(); render(); });
-  card.appendChild(restartBtn);
+  const revBtn = el('button', { class: 'btn-primary' }, '🔁 Revanche (mêmes joueurs)');
+  revBtn.addEventListener('click', () => {
+    state.rounds = [];
+    state.phase = 'game';
+    state.activeTab = 'table';
+    save(); render();
+  });
+  const newBtn = el('button', { class: 'btn-secondary', style: 'width:100%;margin-top:10px;padding:12px' }, 'Nouvelle partie');
+  newBtn.addEventListener('click', () => { state.phase = 'setup'; save(); render(); });
+  card.append(revBtn, newBtn);
   return card;
 }
 
-// ─── Main render ──────────────────────────────────────────────────────────────
+function confettiBurst() {
+  const old = document.getElementById('confetti-holder');
+  if (old) old.remove();
+  const holder = el('div', { id: 'confetti-holder' });
+  for (let i = 0; i < 44; i++) {
+    const c = el('div', { class: 'confetti' });
+    c.style.left = (Math.random() * 100) + 'vw';
+    c.style.background = COLORS[i % COLORS.length];
+    const s = 5 + Math.random() * 7;
+    c.style.width = s + 'px';
+    c.style.height = (s * 0.45) + 'px';
+    c.style.animationDelay = (Math.random() * 0.8) + 's';
+    c.style.animationDuration = (2.4 + Math.random() * 2) + 's';
+    holder.appendChild(c);
+  }
+  document.body.appendChild(holder);
+  setTimeout(() => holder.remove(), 6000);
+}
+
+// ─── Rendu principal ──────────────────────────────────────────────────────────
 function render() {
-  // Destroy chart if not on chart tab
-  if (state.activeTab !== 'chart' && state.chart) { state.chart.destroy(); state.chart=null; }
+  if (state.activeTab !== 'chart' && state.chart) { state.chart.destroy(); state.chart = null; }
 
   const app = document.getElementById('app');
   app.innerHTML = '';
@@ -577,97 +784,90 @@ function render() {
   }
 
   const { players, rounds } = state;
-  const totals = calcTotals(players, rounds);
+  const totals = calcTotals();
   const loserIdx = getLoserIdx(totals);
   const gameOver = loserIdx >= 0;
   const winnerIdx = gameOver ? getWinnerIdx(totals) : -1;
 
-  if (state.phase === 'game' && gameOver && state._pendingEnd !== true) {
-    // Save to history
-    state._pendingEnd = true;
-    const sorted = players.map((p,i)=>({p,t:totals[i]})).sort((a,b)=>a.t-b.t);
-    state.history.push({
-      date: new Date().toLocaleDateString('fr-FR'),
-      rounds: rounds.length,
-      playerCount: players.length,
-      winner: sorted[0].p,
-      scores: sorted.map(s=>`${s.p}: ${s.t}`).join(' · '),
-    });
-    save();
-    setTimeout(() => { state.phase='end'; state._pendingEnd=false; render(); }, 1200);
-  }
+  const wrap = el('div', { class: 'game-wrap' });
 
-  const wrap = el('div', {class:'game-wrap'});
-
-  // Header
-  const header = el('div', {class:'game-header'});
-  const leftBtn = el('button', {class:'btn-ghost'}, '← Recommencer');
-  leftBtn.addEventListener('click', () => { state.phase='setup'; state.editModal=null; if(state.chart){state.chart.destroy();state.chart=null;} save(); render(); });
-  const right = el('div', {class:'game-header-right'});
-  const limitBadge = el('div', {class:'limit-badge'}, `Élim. à ${LIMIT} pts`);
+  // En-tête
+  const header = el('div', { class: 'game-header' });
+  const leftBtn = el('button', { class: 'btn-ghost' }, '← Recommencer');
+  leftBtn.addEventListener('click', () => {
+    state.phase = 'setup'; state.editModal = null;
+    if (state.chart) { state.chart.destroy(); state.chart = null; }
+    save(); render();
+  });
+  const right = el('div', { class: 'game-header-right' });
+  const limitBadge = el('div', { class: 'limit-badge' }, 'Élim. à ' + state.limit + ' pts');
 
   if (state.phase === 'end') {
     right.appendChild(limitBadge);
     header.append(leftBtn, right);
     wrap.appendChild(header);
     wrap.appendChild(renderEndScreen(players, totals));
-  } else {
-    const undoBtn = el('button', {class:'btn-danger'}, '↩ Annuler manche');
-    undoBtn.disabled = rounds.length === 0;
-    undoBtn.addEventListener('click', () => {
-      if (rounds.length === 0) return;
-      state.rounds = rounds.slice(0, -1);
-      save(); render();
-    });
-    if (rounds.length === 0) undoBtn.style.opacity = '.4';
-    right.append(undoBtn, limitBadge);
-    header.append(leftBtn, right);
-    wrap.appendChild(header);
+    app.appendChild(wrap);
+    confettiBurst();
+    return;
   }
 
-  // Tabs (only in game, if rounds exist)
+  const undoBtn = el('button', { class: 'btn-danger' }, '↩ Annuler manche');
+  undoBtn.disabled = rounds.length === 0;
+  if (rounds.length === 0) undoBtn.style.opacity = '.4';
+  undoBtn.addEventListener('click', () => {
+    if (state.rounds.length === 0) return;
+    state.rounds = state.rounds.slice(0, -1);
+    save(); render();
+  });
+  right.append(undoBtn, limitBadge);
+  header.append(leftBtn, right);
+  wrap.appendChild(header);
+
+  // Onglets
   if (rounds.length > 0) {
-    const tabs = el('div', {class:'tabs'});
-    const tabDefs = [
-      {id:'table', label:'📋 Tableau'},
-      {id:'chart', label:'📈 Graphique'},
-      {id:'history', label:'📚 Historique'},
-    ];
-    tabDefs.forEach(t => {
-      const btn = el('button', {class:`tab-btn${state.activeTab===t.id?' active':''}`}, t.label);
-      btn.addEventListener('click', () => { state.activeTab=t.id; render(); });
+    const tabs = el('div', { class: 'tabs' });
+    [
+      { id: 'table', label: '📋 Tableau' },
+      { id: 'chart', label: '📈 Courbes' },
+      { id: 'stats', label: '🏅 Stats' },
+      { id: 'history', label: '📚 Parties' },
+    ].forEach(t => {
+      const btn = el('button', { class: 'tab-btn' + (state.activeTab === t.id ? ' active' : '') }, t.label);
+      btn.addEventListener('click', () => { state.activeTab = t.id; render(); });
       tabs.appendChild(btn);
     });
     wrap.appendChild(tabs);
 
-    if (state.activeTab === 'table') {
-      wrap.appendChild(renderScoreTable(players, rounds, totals, winnerIdx, loserIdx));
-    } else if (state.activeTab === 'chart') {
-      wrap.appendChild(renderChart(players, rounds, totals));
-    } else if (state.activeTab === 'history') {
-      wrap.appendChild(renderHistoryCard());
-    }
+    if (state.activeTab === 'table') wrap.appendChild(renderScoreTable(players, rounds, totals, winnerIdx, loserIdx));
+    else if (state.activeTab === 'chart') wrap.appendChild(renderChart(players, rounds));
+    else if (state.activeTab === 'stats') wrap.appendChild(renderStatsCard());
+    else if (state.activeTab === 'history') wrap.appendChild(renderHistoryCard());
   }
 
-  // Round input (only if game not over)
-  if (state.phase === 'game' && !gameOver) {
-    const roundInput = renderRoundInput(players, rounds.length + 1, (scores) => {
-      state.rounds = [...rounds, scores];
-      save();
-      render();
+  // Saisie de manche ou fin de partie
+  if (!gameOver) {
+    wrap.appendChild(renderRoundInput(players, rounds.length + 1, round => {
+      state.rounds = [...state.rounds, round];
+      save(); render();
+    }));
+  } else {
+    const notice = el('div', { class: 'card elim-notice' });
+    const p = el('div', {});
+    p.append('💀 ', el('strong', {}, players[loserIdx]), ' a atteint ' + state.limit + ' pts — fin de partie !');
+    notice.appendChild(p);
+    const endBtn = el('button', { class: 'btn-primary notice-actions' }, 'Voir le podium 🏆');
+    endBtn.addEventListener('click', () => {
+      pushHistory(players, totals);
+      state.phase = 'end';
+      save(); render();
     });
-    wrap.appendChild(roundInput);
-  }
-
-  if (state.phase === 'game' && gameOver) {
-    const notice = el('div', {class:'card elim-notice'});
-    notice.innerHTML = `💀 <strong>${players[loserIdx]}</strong> a dépassé ${LIMIT} pts — fin de partie !`;
+    notice.appendChild(endBtn);
     wrap.appendChild(notice);
   }
 
   app.appendChild(wrap);
 
-  // Modal
   const modal = renderEditModal();
   if (modal) app.appendChild(modal);
 }
